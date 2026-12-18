@@ -1,78 +1,86 @@
+
 package com.android.securitytool
 
+import android.app.Activity
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.ScrollView
+import android.widget.Toast
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
+
+    private val dark = Color.rgb(15, 20, 35)
+    private val card = Color.rgb(30, 40, 60)
+    private val white = Color.WHITE
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            SecurityDashboard()
-        }
+        showDashboard()
     }
-}
 
-@Composable
-fun SecurityDashboard() {
-    val tools = listOf(
-        "Network Scanner",
-        "IP Scanner",
-        "Port Scanner",
-        "Wi-Fi Analyzer",
-        "Device Information",
-        "Security Checker",
-        "Scan History",
-        "Settings"
-    )
+    private fun showDashboard() {
+        val root = LinearLayout(this)
+        root.orientation = LinearLayout.VERTICAL
+        root.setPadding(20, 30, 20, 20)
+        root.setBackgroundColor(dark)
 
-    MaterialTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier.padding(16.dp)
-            ) {
-                Text(
-                    "BLACK BIRD SECURITY",
-                    style = MaterialTheme.typography.headlineSmall
-                )
-                Text(
-                    "Professional Security Toolkit",
-                    style = MaterialTheme.typography.bodyMedium
-                )
+        val heading = TextView(this)
+        heading.text = "BLACK BIRD SECURITY"
+        heading.textSize = 25f
+        heading.setTextColor(white)
+        heading.gravity = Gravity.CENTER
+        root.addView(heading)
 
-                Spacer(modifier = Modifier.height(24.dp))
+        val subtitle = TextView(this)
+        subtitle.text = "Professional Security Toolkit"
+        subtitle.textSize = 15f
+        subtitle.setTextColor(Color.LTGRAY)
+        subtitle.gravity = Gravity.CENTER
+        subtitle.setPadding(0, 10, 0, 25)
+        root.addView(subtitle)
 
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    items(tools) { tool ->
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(120.dp),
-                            onClick = {}
-                        ) {
-                            Box(
-                                modifier = Modifier.fillMaxSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(tool)
-                            }
-                        }
-                    }
-                }
+        val tools = listOf(
+            "Network Scanner",
+            "IP Scanner",
+            "Port Scanner",
+            "Wi-Fi Analyzer",
+            "Device Information",
+            "Security Checker",
+            "Scan History",
+            "Settings"
+        )
+
+        for (tool in tools) {
+            val item = TextView(this)
+            item.text = "   ◈   $tool"
+            item.textSize = 18f
+            item.setTextColor(white)
+            item.setBackgroundColor(card)
+            item.gravity = Gravity.CENTER_VERTICAL
+            item.setPadding(15, 20, 15, 20)
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                65
+            )
+            params.setMargins(0, 6, 0, 6)
+
+            root.addView(item, params)
+
+            item.setOnClickListener {
+                Toast.makeText(
+                    this,
+                    "$tool - Coming Soon",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
+
+        val scroll = ScrollView(this)
+        scroll.addView(root)
+        setContentView(scroll)
     }
 }
