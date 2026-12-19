@@ -76,7 +76,7 @@ class MainActivity : Activity() {
                     "$tool - Coming Soon",
                     Toast.LENGTH_SHORT
                 ).show()
-            }
+            } 
         }
 
         val scroll = ScrollView(this)
