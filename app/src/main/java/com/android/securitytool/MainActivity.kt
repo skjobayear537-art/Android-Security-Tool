@@ -1,10 +1,10 @@
-
 package com.android.securitytool
 
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.ScrollView
@@ -16,30 +16,46 @@ class MainActivity : Activity() {
     private val card = Color.rgb(30, 40, 60)
     private val white = Color.WHITE
 
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         showDashboard()
     }
 
     private fun showDashboard() {
+
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
-        root.setPadding(20, 30, 20, 20)
+        root.setPadding(dp(16), dp(24), dp(16), dp(20))
         root.setBackgroundColor(dark)
 
-        val heading = TextView(this)
-        heading.text = "BLACK BIRD SECURITY"
-        heading.textSize = 25f
-        heading.setTextColor(white)
-        heading.gravity = Gravity.CENTER
-        root.addView(heading)
+        val heading = TextView(this).apply {
+            text = "BLACK BIRD SECURITY"
+            textSize = 25f
+            setTextColor(white)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(10), 0, dp(8))
+        }
 
-        val subtitle = TextView(this)
-        subtitle.text = "Professional Security Toolkit"
-        subtitle.textSize = 15f
-        subtitle.setTextColor(Color.LTGRAY)
-        subtitle.gravity = Gravity.CENTER
-        subtitle.setPadding(0, 10, 0, 25)
+        root.addView(
+            heading,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        )
+
+        val subtitle = TextView(this).apply {
+            text = "Professional Security Toolkit"
+            textSize = 16f
+            setTextColor(Color.LTGRAY)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(5), 0, dp(25))
+        }
+
         root.addView(subtitle)
 
         val tools = listOf(
@@ -54,20 +70,23 @@ class MainActivity : Activity() {
         )
 
         for (tool in tools) {
-            val item = TextView(this)
-            item.text = "   ◈   $tool"
-            item.textSize = 18f
-            item.setTextColor(white)
-            item.setBackgroundColor(card)
-            item.gravity = Gravity.CENTER_VERTICAL
-            item.setPadding(15, 20, 15, 20)
+
+            val item = TextView(this).apply {
+                text = "   ◈   $tool"
+                textSize = 18f
+                setTextColor(white)
+                setBackgroundColor(card)
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(16), dp(16), dp(16), dp(16))
+                minHeight = dp(64)
+            }
 
             val params = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                65
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
             )
-            params.setMargins(0, 6, 0, 6)
 
+            params.setMargins(0, dp(6), 0, dp(6))
             root.addView(item, params)
 
             item.setOnClickListener {
@@ -76,11 +95,14 @@ class MainActivity : Activity() {
                     "$tool - Coming Soon",
                     Toast.LENGTH_SHORT
                 ).show()
-            } 
+            }
         }
 
         val scroll = ScrollView(this)
+        scroll.setFillViewport(true)
+        scroll.setBackgroundColor(dark)
         scroll.addView(root)
+
         setContentView(scroll)
     }
 }
